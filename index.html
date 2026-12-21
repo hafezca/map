@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نقشه‌ی معنایی غزلیات حافظ</title>
+<meta name="description" content="۴۹۴ غزل حافظ روی یک نقشه. هر نقطه یک غزل است: از فراق تا وصال، از سلوک تا لذت‌های دنیوی. غزل خودت را پیدا کن.">
+<link rel="canonical" href="https://hafezca.github.io/map/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://hafezca.github.io/map/">
+<meta property="og:title" content="نقشه‌ی معنایی غزلیات حافظ">
+<meta property="og:description" content="۴۹۴ غزل حافظ روی یک نقشه. هر نقطه یک غزل است. غزل خودت را پیدا کن.">
+<meta property="og:image" content="https://hafezca.github.io/map/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111111">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='5' cy='10' r='3' fill='%23338ced'/%3E%3Ccircle cx='11' cy='6' r='3' fill='%23eb6263'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:HafezUI;src:local("Vazirmatn"),local("Vazir"),url(fonts/ui.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:HafezUI;src:local("Vazirmatn Bold"),local("Vazir Bold"),url(fonts/ui-bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--bg:#111111;--panel:#1a1a1a;--line:#2c2c2c;--ink:#efefef;--ink2:#9c9c9c;--axis:#5a5a5a;--cool:#338ced;--warm:#eb6263;--accent:#f2c14e;--verse:"Noto Nastaliq Urdu","IranNastaliq","HafezUI",serif}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font-family:HafezUI,system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;line-height:1.8;-webkit-text-size-adjust:100%}
+body{margin:0}
+a{color:var(--accent)}
+.wrap{max-width:1180px;margin:0 auto;padding:22px 18px 48px}
+header .row{display:flex;justify-content:space-between;align-items:center;gap:12px}
+h1{font-size:clamp(1.35rem,3.8vw,2.1rem);margin:0;font-weight:700;line-height:1.5}
+.lead{color:var(--ink2);margin:.4em 0 1.1em;max-width:48em}
+button,.btn{font:inherit;font-size:.95rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.3em 1em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4em;line-height:1.7}
+button:hover,.btn:hover{border-color:var(--ink2)}
+button:focus-visible,.btn:focus-visible,#q:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+.controls{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#q{flex:1 1 220px;min-width:0;font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:.35em 1em}
+#q::placeholder{color:#777}
+.explore{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:start}
+.mapcol{position:sticky;top:10px}
+@media (max-width:860px){.explore{grid-template-columns:1fr;gap:16px}.mapcol{position:static}}
+.mapwrap{position:relative}
+#map{display:block;width:100%;height:auto;direction:ltr;touch-action:manipulation;user-select:none;-webkit-user-select:none;cursor:crosshair}
+#map .pt{transition:opacity .2s}
+#map .dim{opacity:.1}
+#map.numbers .pt{opacity:.28}
+#map.numbers .dim{opacity:.06}
+#map text{font-family:HafezUI,sans-serif;paint-order:stroke;stroke:var(--bg);stroke-linejoin:round}
+#nums text{fill:var(--ink)}
+#tip{position:absolute;pointer-events:none;background:rgba(24,24,24,.97);border:1px solid var(--line);border-radius:10px;padding:.35em .8em;max-width:320px;font-size:.88rem;direction:rtl;text-align:right;z-index:2;line-height:1.6}
+#tip b{color:var(--accent)}
+#tip .v{display:block;font-family:var(--verse);line-height:2.3;font-size:1rem;white-space:nowrap}
+#results{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.3em .9em;margin-bottom:10px;max-height:36vh;overflow:auto}
+#results ul,.chips{list-style:none;margin:0;padding:0}
+#results li{border-bottom:1px solid var(--line)}
+#results li:last-child{border:0}
+.row-btn{all:unset;cursor:pointer;display:flex;gap:.8em;align-items:baseline;padding:.25em 0;width:100%}
+.row-btn:hover .t,.row-btn:focus-visible .t{color:var(--accent)}
+.row-btn b{color:var(--accent);min-width:2.2em;font-weight:700}
+.row-btn .t{font-family:var(--verse);line-height:2.3}
+.count,.muted{color:var(--ink2)}
+#card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 22px;container-type:inline-size;container-name:card;min-height:280px}
+#card h2{margin:0;font-size:1.35rem;color:var(--accent)}
+.head{display:flex;align-items:baseline;gap:.9em;flex-wrap:wrap}
+.q{color:var(--ink2);font-size:.95rem}
+.metre{color:var(--ink2);font-size:.85rem}
+.verses{margin:12px 0 8px;font-family:var(--verse);font-size:1.16rem;line-height:2.5}
+.beyt{display:grid;grid-template-columns:1fr 1fr;gap:0 1.4em;margin:0}
+.beyt span{text-align:center}
+@container card (max-width:540px){.beyt{grid-template-columns:1fr;margin-bottom:.35em}.beyt span{text-align:start}.beyt span+span{padding-inline-start:1.8em}}
+.en{font-family:Georgia,"Times New Roman",serif;font-size:1.02rem;line-height:1.75;color:#dcdcdc;margin:10px 0}
+.en p{margin:0 0 .7em}
+details{margin:8px 0}
+summary{cursor:pointer;color:var(--ink2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.sub{font-size:1rem;color:var(--ink2);margin:18px 0 6px;font-weight:400}
+.note{color:var(--accent)}
+.chips li{border-bottom:1px solid var(--line)}
+.chips li:last-child{border:0}
+.chips .tag{color:var(--ink2);font-size:.85rem;margin-inline-start:auto;white-space:nowrap}
+section.text{max-width:46em;margin:56px auto 0}
+section.text h2{font-size:1.25rem;margin:1.6em 0 .4em}
+section.text p,section.text li{color:#d6d6d6}
+section.text li{margin-bottom:.6em}
+.video{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.video video{display:block;width:min(100%,360px);height:auto;border-radius:14px;background:#000}
+.video ul{padding-inline-start:1.2em}
+footer{color:var(--ink2);font-size:.9rem;text-align:center;margin-top:56px;padding-top:18px;border-top:1px solid var(--line)}
+html[lang=fa] .only-en,html[lang=en] .only-fa{display:none}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--accent);color:#111;padding:.3em 1.1em;border-radius:999px;opacity:0;transition:opacity .25s;pointer-events:none}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="row">
+    <h1 data-s="title">نقشه‌ی معنایی غزلیات حافظ</h1>
+    <button id="lang" type="button" data-s="lang">English</button>
+  </div>
+  <p class="lead" data-s="lead">هر نقطه یک غزل حافظ است و غزل‌های هم‌معنا کنار هم افتاده‌اند. روی یک نقطه بزن تا غزل را بخوانی، یا با شماره و بیت جستجو کن.</p>
+</header>
+
+<main>
+<section class="explore">
+  <div class="mapcol">
+    <div class="controls">
+      <input id="q" type="search" autocomplete="off" placeholder="شماره‌ی غزل یا تکه‌ای از یک بیت" aria-label="search">
+      <button id="fal" type="button" data-s="fal">فال بگیر</button>
+      <button id="nums" type="button" aria-pressed="false" data-s="nums">شماره‌ها</button>
+    </div>
+    <div id="results" hidden></div>
+    <div class="mapwrap">
+      <svg id="map" viewBox="-1.25 -1.3 2.5 2.62" role="img" aria-label="map"></svg>
+      <div id="tip" hidden></div>
+    </div>
+  </div>
+  <article id="card" aria-live="polite"></article>
+</section>
+
+<section class="text" id="about">
+  <div class="only-fa" lang="fa">
+    <h2>این نقشه چطور ساخته شد</h2>
+    <p>متن هر غزل به یک مدل زبانی داده شد. مدل برای هر غزل یک «بردار» می‌سازد: فهرستی چندهزارتایی از عددها که معنای متن را در خودش دارد. این بردارها با PCA فشرده شدند و فقط دو ستون اول ماندند. همین دو عدد جای هر غزل روی نقشه است. کسی به مدل نگفت محورها چه باشند؛ اسم محورها بعداً و با خواندن غزل‌های دو سر هر محور انتخاب شد.</p>
+    <h2>محورها چقدر قابل اعتمادند؟</h2>
+    <p>دو آزمایش مستقل انجام شد:</p>
+    <ul>
+      <li>شمردن واژه‌ها، بدون هوش مصنوعی. اگر فقط بشماریم هر واژه چند بار در هر غزل آمده و همین جدول را فشرده کنیم، محور افقی تا حد خوبی دوباره پیدا می‌شود (همبستگی ۰٫۶۱). یک سرش می و ساقی و جام و باده و مطرب است، سر دیگرش جان و زلف و لب و چشم و دوست. محور عمودی ضعیف‌تر پیدا می‌شود (۰٫۳۵): بالا باد صبا و گل و چمن و سحر، پایین رندان و میخانه و زاهد.</li>
+      <li>یک خواننده‌ی دوم. از یک مدل زبانی دیگر (Llama 3.1) خواستیم به شادی هر غزل از ۱ تا ۹ نمره بدهد. نمره‌ها با محور افقی هم‌جهت‌اند (همبستگی رتبه‌ای ۰٫۳۸) و با محور عمودی تقریباً بی‌ربط (۰٫۰۷).</li>
+    </ul>
+    <p>پس محور افقی همان چیزی است که اسمش می‌گوید. محور عمودی را با احتیاط بیشتری بخوانید.</p>
+    <h2>یک نکته‌ی جالب</h2>
+    <p>همین کار را با مدل‌های کوچک‌تری که روی لپ‌تاپ اجرا می‌شوند تکرار کردیم و نقشه‌ی دیگری بیرون آمد. چیزی که این مدل‌ها اول «می‌شنوند» قافیه است، نه معنا: حرف آخر قافیه به‌تنهایی تا ۴۵ درصد از جابه‌جایی غزل‌ها روی یکی از محورهایشان را توضیح می‌دهد.</p>
+    <h2>تازه‌های این نسخه</h2>
+    <p>روی هر نقطه بزنید تا کل غزل را بخوانید. می‌شود با شماره یا هر تکه از یک بیت جستجو کرد، فال گرفت، نزدیک‌ترین غزل‌ها را روی نقشه دید و پیوند هر غزل را برای دیگران فرستاد. ترجمه‌ی انگلیسی هم کنار هر غزل هست. <a href="https://hafezca.github.io/">نسخه‌ی اول نقشه</a> سر جایش مانده است.</p>
+  </div>
+  <div class="only-en" lang="en" dir="ltr">
+    <h2>How the map was made</h2>
+    <p>Each ghazal's text went into a language model, which turns a text into a vector: a few thousand numbers that carry its meaning. PCA compressed those vectors, and only the first two columns were kept. Those two numbers are each ghazal's place on the map. Nobody told the model what the axes should be; they were named afterwards, by reading the ghazals at both ends of each axis.</p>
+    <h2>Can the axes be trusted?</h2>
+    <p>Two independent checks:</p>
+    <ul>
+      <li>Counting words, no AI involved. Count how often each word appears in each ghazal, compress that table the same way, and the horizontal axis comes back fairly well (correlation 0.61). One end is wine, the cup-bearer, the goblet and the minstrel; the other is soul, tresses, lips, eyes and the friend. The vertical axis comes back more weakly (0.35): breeze, rose, meadow and dawn at the top; rogues, the tavern and the ascetic at the bottom.</li>
+      <li>A second reader. Another language model (Llama 3.1) scored every ghazal's joy from 1 to 9. Its scores rise along the horizontal axis (rank correlation 0.38) and have almost nothing to do with the vertical one (0.07).</li>
+    </ul>
+    <p>So the horizontal axis is what its name says. Read the vertical one with more caution.</p>
+    <h2>A curious detail</h2>
+    <p>Repeating the experiment with smaller models that run on a laptop gives a different map. What those models "hear" first is the rhyme, not the meaning: the rhyme's final letter alone explains up to 45% of the spread along one of their axes.</p>
+    <h2>New in this version</h2>
+    <p>Tap any dot to read the whole ghazal. Search by number or by any phrase, take a fal, see the nearest ghazals on the map, and share a link to any ghazal. Each ghazal comes with its English translation. <a href="https://hafezca.github.io/">The first version of the map</a> is still online.</p>
+  </div>
+</section>
+
+<section class="text" id="video">
+  <h2 data-s="videoTitle">ویدیو</h2>
+  <div class="video">
+    <video controls playsinline preload="none" poster="media/reel_poster.png" width="1080" height="1920">
+      <source src="media/hafez_reel_9x16.mp4" type="video/mp4">
+    </video>
+    <ul>
+      <li><a href="media/hafez_reel_9x16.mp4" download data-s="dlVideo">دانلود ویدیو (MP4)</a></li>
+      <li><a href="media/poster_map.png" download data-s="dlPoster">پوستر نقشه</a></li>
+      <li><a href="media/poster_numbers.png" download data-s="dlNumbers">پوستر شماره‌ها: غزل خودت را پیدا کن</a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="text" id="sources">
+  <div class="only-fa" lang="fa">
+    <h2>منابع</h2>
+    <p>متن غزل‌ها، وزن‌ها و شماره‌ها از <a href="https://ganjoor.net/hafez/ghazal">گنجور</a> است (<a href="https://github.com/ganjoor/ganjoor-data">ganjoor-data</a>، با مجوز <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). جای غزل‌ها روی نقشه و ترجمه‌ی انگلیسی از نسخه‌ی اول آمده است. ۴۹۴ غزل روی نقشه‌اند؛ غزل ۴۹۵ در داده‌ی نسخه‌ی اول نبود، ولی متنش اینجا هست.</p>
+  </div>
+  <div class="only-en" lang="en" dir="ltr">
+    <h2>Sources</h2>
+    <p>Verses, metres and numbering come from <a href="https://ganjoor.net/hafez/ghazal">Ganjoor</a> (<a href="https://github.com/ganjoor/ganjoor-data">ganjoor-data</a>, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>). The positions on the map and the English translations come from the first version. 494 ghazals are on the map; ghazal 495 was missing from the first version's data, but its text is here.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span data-s="footer">نقشه‌ی معنایی غزلیات حافظ، نسخه‌ی ۲</span> ·
+  <a href="https://hafezca.github.io/" data-s="v1">نسخه‌ی اول</a>
+</footer>
+</div>
+<div id="toast" role="status"></div>
+<noscript><p style="text-align:center">این نقشه به جاوااسکریپت نیاز دارد. / This map needs JavaScript.</p></noscript>
+
+<script src="data/points.js"></script>
+<script>
+"use strict";
+const STR = {
+  fa: {
+    title: "نقشه‌ی معنایی غزلیات حافظ",
+    lead: "هر نقطه یک غزل حافظ است و غزل‌های هم‌معنا کنار هم افتاده‌اند. روی یک نقطه بزن تا غزل را بخوانی، یا با شماره و بیت جستجو کن.",
+    placeholder: "شماره‌ی غزل یا تکه‌ای از یک بیت",
+    lang: "English", fal: "فال بگیر", nums: "شماره‌ها",
+    poles: [["فراق و رنج", "وصال و شادی"], ["سلوک و جستجوی معنوی", "بهار و لذت‌های دنیوی"]],
+    quarter: { "++": "وصال · لذت دنیوی", "-+": "فراق · لذت دنیوی", "+-": "وصال · سلوک", "--": "فراق · سلوک" },
+    ghazal: n => `غزل ${n}`,
+    ganjoor: "خواندن در گنجور", share: "هم‌رسانی", another: "فال دیگر",
+    near: "نزدیک‌ترین غزل‌ها روی نقشه", en: "ترجمه‌ی انگلیسی", original: "متن فارسی",
+    offmap: "این غزل روی نقشه نیست؛ داده‌ی نسخه‌ی اول نقشه آن را نداشت.",
+    loading: "در حال بارگذاری متن کامل…", copied: "پیوند کپی شد",
+    found: (k, q) => `${k} غزل «${q}» را دارند`, none: q => `«${q}» در هیچ غزلی پیدا نشد`,
+    nonum: n => `غزل ${n} نداریم؛ دیوان ۴۹۵ غزل دارد`, more: k => `و ${k} غزل دیگر`,
+    start: "از اینجا شروع کن", hint: "روی یک نقطه بزن، یا یکی از این‌ها را ببین:",
+    tags: { 309: "گوشه‌ی بالا و راست", 20: "سمت راست", 38: "سمت چپ", 395: "بالا", 480: "پایین" },
+    mapLabel: "نقشه‌ی ۴۹۴ غزل حافظ؛ محور افقی از فراق تا وصال، محور عمودی از سلوک تا لذت‌های دنیوی",
+    videoTitle: "ویدیو", dlVideo: "دانلود ویدیو (MP4)", dlPoster: "پوستر نقشه", dlNumbers: "پوستر شماره‌ها: غزل خودت را پیدا کن",
+    footer: "نقشه‌ی معنایی غزلیات حافظ، نسخه‌ی ۲", v1: "نسخه‌ی اول",
+  },
+  en: {
+    title: "A semantic map of Hafez's ghazals",
+    lead: "Each dot is one of Hafez's ghazals, and poems with similar meaning sit close together. Tap a dot to read it, or search by number or by a phrase.",
+    placeholder: "Ghazal number or a phrase",
+    lang: "فارسی", fal: "Take a fal", nums: "Numbers",
+    poles: [["separation & sorrow", "union & joy"], ["spiritual seeking", "spring & worldly pleasure"]],
+    quarter: { "++": "union · worldly pleasure", "-+": "separation · worldly pleasure", "+-": "union · seeking", "--": "separation · seeking" },
+    ghazal: n => `Ghazal ${n}`,
+    ganjoor: "Read on Ganjoor", share: "Share", another: "Another fal",
+    near: "Nearest ghazals on the map", en: "English translation", original: "Persian original",
+    offmap: "This ghazal is not on the map: the first version's data did not include it.",
+    loading: "Loading the full text…", copied: "Link copied",
+    found: (k, q) => `${k} ghazals contain "${q}"`, none: q => `No ghazal contains "${q}"`,
+    nonum: n => `There is no ghazal ${n}; the Divan has 495`, more: k => `and ${k} more`,
+    start: "Start here", hint: "Tap a dot, or try one of these:",
+    tags: { 309: "top-right corner", 20: "far right", 38: "far left", 395: "top", 480: "bottom" },
+    mapLabel: "Map of 494 ghazals by Hafez; horizontal axis from separation to union, vertical from spiritual seeking to worldly pleasure",
+    videoTitle: "Video", dlVideo: "Download the video (MP4)", dlPoster: "Map poster", dlNumbers: "Numbers poster: find your ghazal",
+    footer: "A semantic map of Hafez's ghazals, version 2", v1: "First version",
+  },
+};
+const COLORS = { cool: [0x33, 0x8c, 0xed], mid: [0x8a, 0x8a, 0x8a], warm: [0xeb, 0x62, 0x63], accent: "#f2c14e", axis: "#5a5a5a", ink: "#efefef", ink2: "#9c9c9c" };
+const START = [309, 20, 38, 395, 480];
+const NS = "http://www.w3.org/2000/svg";
+const VB = { x: -1.25, w: 2.5 };
+
+const P = (window.HAFEZ_POINTS || []).map(([n, x, y, a, b]) => ({ n, x, y, a, b }));
+const byN = new Map(P.map(p => [p.n, p]));
+let T = null, KEYS = null;
+const S = { lang: new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fa", sel: null, hits: null, q: "", nums: false };
+
+const $ = id => document.getElementById(id);
+const svg = $("map"), card = $("card"), tip = $("tip"), results = $("results"), q = $("q");
+const L = () => STR[S.lang];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const FA_DIGITS = "۰۱۲۳۴۵۶۷۸۹";
+const num = n => (S.lang === "fa" ? String(n).replace(/\d/g, d => FA_DIGITS[d]) : String(n));
+const toLatin = s => s.replace(/[۰-۹]/g, d => FA_DIGITS.indexOf(d)).replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const key = s => s.normalize("NFC").replace(/[ؐ-ًؚ-ٰٟۖ-ۭ]/g, "")
+  .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/ئ/g, "ی").replace(/ؤ/g, "و")
+  .toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const quarterKey = p => (p.x >= 0 ? "+" : "-") + (p.y >= 0 ? "+" : "-");
+const pairs = lines => { const out = []; for (let i = 0; i < lines.length; i += 2) out.push([lines[i], lines[i + 1] || ""]); return out; };
+
+function color(x) {
+  const u = Math.max(0, Math.min(1, (x + 1) / 2));
+  const [a, b, t] = u < 0.5 ? [COLORS.cool, COLORS.mid, u * 2] : [COLORS.mid, COLORS.warm, u * 2 - 1];
+  return `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * t)).join(",")})`;
+}
+function el(tag, attrs, parent) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+
+// ---- map
+const defs = el("defs", {}, svg);
+const marker = el("marker", { id: "ah", viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 6, markerHeight: 6, orient: "auto-start-reverse" }, defs);
+el("path", { d: "M0 0L10 5L0 10z", fill: COLORS.axis }, marker);
+for (const [x1, y1, x2, y2] of [[-1.13, 0, 1.13, 0], [0, 1.13, 0, -1.13]])
+  el("line", { x1, y1, x2, y2, stroke: COLORS.axis, "stroke-width": 0.007, "marker-start": "url(#ah)", "marker-end": "url(#ah)" }, svg);
+const dotsG = el("g", {}, svg);
+const dots = P.map(p => el("circle", { class: "pt", cx: p.x, cy: -p.y, r: 0.017, fill: color(p.x), "fill-opacity": 0.92 }, dotsG));
+let numsG = null;
+const hoverRing = el("circle", { r: 0.04, fill: "none", stroke: COLORS.ink, "stroke-width": 0.006, visibility: "hidden" }, svg);
+const selG = el("g", { visibility: "hidden" }, svg);
+const selRing = el("circle", { fill: "none", stroke: COLORS.accent }, selG);
+const selDot = el("circle", { fill: COLORS.accent }, selG);
+const selNum = el("text", { fill: COLORS.accent, "text-anchor": "middle", "font-weight": 700 }, selG);
+const labelsG = el("g", {}, svg);
+const poleText = [
+  el("text", { fill: "#338ced", "text-anchor": "start", "font-weight": 700 }, labelsG),
+  el("text", { fill: "#eb6263", "text-anchor": "end", "font-weight": 700 }, labelsG),
+  el("text", { fill: COLORS.ink, "text-anchor": "start", "font-weight": 700 }, labelsG),
+  el("text", { fill: COLORS.ink, "text-anchor": "start", "font-weight": 700 }, labelsG),
+];
+let K = 240, R = 0.017;
+
+function fit() {
+  K = (svg.getBoundingClientRect().width || 600) / VB.w;
+  R = Math.max(0.016, 2.7 / K);
+  dots.forEach(c => c.setAttribute("r", R));
+  const fs = Math.max(0.06, 12.5 / K);
+  const pos = [[-1.2, 0.05 + fs], [1.2, 0.05 + fs], [0.035, -1.16], [0.035, 1.16 + 0.95 * fs]];
+  poleText.forEach((t, i) => { t.setAttribute("x", pos[i][0]); t.setAttribute("y", pos[i][1]); t.setAttribute("font-size", fs); t.setAttribute("stroke-width", fs * 0.22); });
+  if (numsG) numsG.querySelectorAll("text").forEach(t => { const f = Math.max(0.024, 7.5 / K); t.setAttribute("font-size", f); t.setAttribute("stroke-width", f * 0.18); t.setAttribute("dy", f * 0.35); });
+  hoverRing.setAttribute("r", R * 2.2);
+  hoverRing.setAttribute("stroke-width", Math.max(0.004, 1.2 / K));
+  drawSel();
+}
+function labels() {
+  const [[lx, hx], [ly, hy]] = L().poles;
+  [lx, hx, hy, ly].forEach((s, i) => { poleText[i].textContent = s; });
+  svg.setAttribute("aria-label", L().mapLabel);
+  if (numsG) numsG.querySelectorAll("text").forEach(t => { t.textContent = num(t.dataset.n); });
+}
+function drawSel() {
+  const p = byN.get(S.sel);
+  if (!p) { selG.setAttribute("visibility", "hidden"); return; }
+  selG.setAttribute("visibility", "visible");
+  selRing.setAttribute("cx", p.x); selRing.setAttribute("cy", -p.y); selRing.setAttribute("r", R * 2.8); selRing.setAttribute("stroke-width", Math.max(0.006, 2 / K));
+  selDot.setAttribute("cx", p.x); selDot.setAttribute("cy", -p.y); selDot.setAttribute("r", R * 1.3);
+  const fs = Math.max(0.055, 12 / K);
+  selNum.setAttribute("x", p.x); selNum.setAttribute("y", -p.y - R * 3.4); selNum.setAttribute("font-size", fs); selNum.setAttribute("stroke-width", fs * 0.25);
+  selNum.textContent = num(p.n);
+}
+function toggleNumbers() {
+  S.nums = !S.nums;
+  $("nums").setAttribute("aria-pressed", S.nums);
+  svg.classList.toggle("numbers", S.nums);
+  if (S.nums && !numsG) {
+    numsG = el("g", { id: "nums" }, svg);
+    svg.insertBefore(numsG, hoverRing);
+    P.forEach(p => { const t = el("text", { x: p.x, y: -p.y, "text-anchor": "middle" }, numsG); t.dataset.n = p.n; });
+    labels(); fit(); setHits(S.hits);
+  }
+  if (numsG) numsG.style.display = S.nums ? "" : "none";
+}
+function setHits(set) {
+  S.hits = set;
+  dots.forEach((c, i) => c.classList.toggle("dim", !!set && !set.has(P[i].n)));
+  if (numsG) numsG.querySelectorAll("text").forEach(t => t.classList.toggle("dim", !!set && !set.has(+t.dataset.n)));
+}
+function nearest(e, px) {
+  const m = svg.getScreenCTM();
+  if (!m) return null;
+  const c = new DOMPoint(e.clientX, e.clientY).matrixTransform(m.inverse());
+  let best = null, bd = (px / K) ** 2;
+  for (const p of P) {
+    if (S.hits && !S.hits.has(p.n)) continue;
+    const d = (p.x - c.x) ** 2 + (-p.y - c.y) ** 2;
+    if (d < bd) { bd = d; best = p; }
+  }
+  return best;
+}
+let lastPointer = "mouse";
+svg.addEventListener("pointerdown", e => { lastPointer = e.pointerType; });
+svg.addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const p = nearest(e, 12);
+  if (!p) { tip.hidden = true; hoverRing.setAttribute("visibility", "hidden"); svg.style.cursor = "crosshair"; return; }
+  svg.style.cursor = "pointer";
+  hoverRing.setAttribute("cx", p.x); hoverRing.setAttribute("cy", -p.y); hoverRing.setAttribute("visibility", "visible");
+  tip.innerHTML = `<b>${esc(L().ghazal(num(p.n)))}</b><span class="v">${esc(p.a)}</span><span class="v">${esc(p.b)}</span>`;
+  tip.hidden = false;
+  const box = svg.parentElement.getBoundingClientRect();
+  let x = e.clientX - box.left + 14, y = e.clientY - box.top + 14;
+  if (x + tip.offsetWidth > box.width) x = e.clientX - box.left - tip.offsetWidth - 14;
+  if (y + tip.offsetHeight > box.height) y = e.clientY - box.top - tip.offsetHeight - 14;
+  tip.style.left = Math.max(0, x) + "px"; tip.style.top = Math.max(0, y) + "px";
+});
+svg.addEventListener("pointerleave", () => { tip.hidden = true; hoverRing.setAttribute("visibility", "hidden"); });
+svg.addEventListener("click", e => {
+  const p = nearest(e, lastPointer === "mouse" ? 12 : 22);
+  if (p) { tip.hidden = true; show(p.n); }
+});
+
+// ---- card
+function neighbours(p, k) {
+  return P.filter(o => o !== p).map(o => [o, (o.x - p.x) ** 2 + (o.y - p.y) ** 2]).sort((a, b) => a[1] - b[1]).slice(0, k).map(r => r[0]);
+}
+function row(n, text, tag) {
+  return `<li><button class="row-btn" type="button" data-n="${n}"><b>${num(n)}</b><span class="t" lang="fa" dir="rtl">${esc(text)}</span>${tag ? `<span class="tag">${esc(tag)}</span>` : ""}</button></li>`;
+}
+function renderCard() {
+  const l = L(), n = S.sel;
+  if (!n) {
+    card.innerHTML = `<h2>${l.start}</h2><p class="muted">${l.hint}</p><ul class="chips">` +
+      START.filter(m => byN.has(m)).map(m => row(m, byN.get(m).a, l.tags[m])).join("") + `</ul>`;
+    return;
+  }
+  const p = byN.get(n), t = T && T[n];
+  let h = `<div class="head"><h2>${esc(l.ghazal(num(n)))}</h2>${p ? `<span class="q">${esc(l.quarter[quarterKey(p)])}</span>` : ""}</div>`;
+  if (t && t[1]) h += `<div class="metre" lang="fa" dir="rtl">${esc(t[1])}</div>`;
+  if (!p) h += `<p class="note">${esc(l.offmap)}</p>`;
+  const misras = t ? t[0].split("\n") : p ? [p.a, p.b] : [];
+  const verses = `<div class="verses" lang="fa" dir="rtl">` + pairs(misras).map(([a, b]) => `<p class="beyt"><span>${esc(a)}</span><span>${esc(b)}</span></p>`).join("") + `</div>`;
+  const en = t && t[2] ? `<div class="en" lang="en" dir="ltr">` + pairs(t[2].split("\n")).map(([a, b]) => `<p>${esc(a)}${b ? "<br>" + esc(b) : ""}</p>`).join("") + `</div>` : "";
+  if (S.lang === "en" && en) h += en + `<h3 class="sub">${l.original}</h3>` + verses;
+  else h += verses + (en ? `<details><summary>${l.en}</summary>${en}</details>` : "");
+  if (!t) h += `<p class="muted">${l.loading}</p>`;
+  h += `<div class="actions"><a class="btn" href="https://ganjoor.net/hafez/ghazal/sh${n}" target="_blank" rel="noopener">${l.ganjoor}</a>` +
+    `<button type="button" data-act="share">${l.share}</button><button type="button" data-act="fal">${l.another}</button></div>`;
+  if (p) h += `<h3 class="sub">${l.near}</h3><ul class="chips">` + neighbours(p, 5).map(o => row(o.n, o.a)).join("") + `</ul>`;
+  card.innerHTML = h;
+}
+function show(n, opts = {}) {
+  n = +n;
+  if (!(n >= 1 && n <= 495)) return;
+  S.sel = n;
+  history.replaceState(null, "", location.pathname + location.search + "#" + n);
+  drawSel();
+  renderCard();
+  if (opts.scroll) card.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function fal() { show(P[Math.floor(Math.random() * P.length)].n, { scroll: matchMedia("(max-width: 860px)").matches }); }
+async function share() {
+  const n = S.sel, p = byN.get(n), t = T && T[n];
+  const url = location.origin + location.pathname + location.search + "#" + n;
+  const first = p ? `${p.a} / ${p.b}` : t ? t[0].split("\n").slice(0, 2).join(" / ") : "";
+  if (navigator.share) { try { await navigator.share({ title: L().ghazal(num(n)), text: first, url }); } catch (e) { /* closed */ } return; }
+  try { await navigator.clipboard.writeText(url); toast(L().copied); } catch (e) { toast(url); }
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1600); }
+function onPick(e) {
+  const b = e.target.closest("[data-n],[data-act]");
+  if (!b) return;
+  if (b.dataset.n) show(b.dataset.n, { scroll: b.closest("#results") !== null && matchMedia("(max-width: 860px)").matches });
+  else if (b.dataset.act === "share") share();
+  else if (b.dataset.act === "fal") fal();
+}
+card.addEventListener("click", onPick);
+results.addEventListener("click", onPick);
+
+// ---- search
+function search(raw) {
+  S.q = raw.trim();
+  const l = L();
+  if (!S.q) { setHits(null); results.hidden = true; return; }
+  const d = toLatin(S.q).replace(/^(غزل|ghazal)\s*/i, "");
+  if (/^\d{1,3}$/.test(d)) {
+    setHits(null);
+    const n = +d;
+    if (n >= 1 && n <= 495) { results.hidden = true; show(n); }
+    else { results.hidden = false; results.innerHTML = `<p class="muted">${esc(l.nonum(num(n)))}</p>`; }
+    return;
+  }
+  const k = key(S.q);
+  if (k.length < 2) { setHits(null); results.hidden = true; return; }
+  const hits = [];
+  for (let n = 1; n <= 495; n++) {
+    let line = null;
+    if (KEYS && KEYS[n]) {
+      const { fa, en } = KEYS[n];
+      const i = fa.findIndex(c => c.k.includes(k));
+      if (i >= 0) line = fa[i].text;
+      else { const j = en.findIndex(c => c.k.includes(k)); if (j >= 0) line = en[j].text; }
+    } else {
+      const p = byN.get(n);
+      if (p && key(p.a + p.b).includes(k)) line = `${p.a} / ${p.b}`;
+    }
+    if (line) hits.push({ n, line });
+  }
+  setHits(new Set(hits.map(h => h.n)));
+  results.hidden = false;
+  results.innerHTML = `<p class="count">${hits.length ? esc(l.found(num(hits.length), S.q)) : esc(l.none(S.q))}</p><ul>` +
+    hits.slice(0, 60).map(h => row(h.n, h.line)).join("") +
+    (hits.length > 60 ? `<li class="muted">${esc(l.more(num(hits.length - 60)))}</li>` : "") + `</ul>`;
+}
+let timer = null;
+q.addEventListener("input", () => { clearTimeout(timer); timer = setTimeout(() => search(q.value), 140); });
+q.addEventListener("keydown", e => { if (e.key === "Escape") { q.value = ""; search(""); } });
+$("fal").addEventListener("click", fal);
+$("nums").addEventListener("click", toggleNumbers);
+
+// ---- language
+function applyLang() {
+  const l = L();
+  document.documentElement.lang = S.lang;
+  document.documentElement.dir = S.lang === "fa" ? "rtl" : "ltr";
+  document.title = l.title;
+  document.querySelectorAll("[data-s]").forEach(e => { e.textContent = l[e.dataset.s]; });
+  q.placeholder = l.placeholder;
+  labels();
+  drawSel();
+  renderCard();
+  if (S.q) search(S.q);
+}
+$("lang").addEventListener("click", () => {
+  S.lang = S.lang === "fa" ? "en" : "fa";
+  const u = new URL(location.href);
+  if (S.lang === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+  history.replaceState(null, "", u);
+  applyLang();
+});
+
+// ---- full texts, loaded after the map is up
+function loadTexts() {
+  const s = document.createElement("script");
+  s.src = "data/texts.js";
+  s.onload = () => {
+    T = window.HAFEZ_TEXTS;
+    KEYS = {};
+    for (const n in T) {
+      const fa = pairs(T[n][0].split("\n")).map(([a, b]) => ({ k: key(a + b), text: `${a} / ${b}` }));
+      const en = (T[n][2] || "").split("\n").filter(Boolean).map(s => ({ k: key(s), text: s }));
+      KEYS[n] = { fa, en };
+    }
+    renderCard();
+    if (S.q) search(S.q);
+  };
+  document.body.appendChild(s);
+}
+function fromHash() {
+  const m = location.hash.match(/^#(\d{1,3})$/);
+  if (m) show(+m[1], { scroll: matchMedia("(max-width: 860px)").matches });
+}
+window.addEventListener("hashchange", fromHash);
+window.addEventListener("resize", fit);
+applyLang();
+fit();
+fromHash();
+loadTexts();
+</script>
+</body>
+</html>
